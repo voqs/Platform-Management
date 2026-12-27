@@ -19,7 +19,7 @@ on:
 
 env:
   TERRAFORM_VERSION: "1.17.3"
-  TF_TOKEN_app_terraform_io: ${{ secrets.TFE_ORGANISATION_TOKEN }}
+  TF_TOKEN_app_terraform_io: ${{ secrets.TFE_TOKEN }}
 
 
 jobs:
