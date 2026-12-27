@@ -1,5 +1,5 @@
 locals {
-  repo_list = [
+  repo_list = toset([
     "Test_Repo"
-  ]
+  ])
 }
