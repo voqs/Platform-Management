@@ -1,5 +1,12 @@
 terraform {
   required_version = "1.17.3"
+  backend "remote" {
+    hostname     = "app.terraform.io"
+    organization = "Voqs"
+    workspaces {
+      name = "Platform-Management"
+    }
+  }
   required_providers {
     tfe = {
       version = "~> 0.84.0"
@@ -7,12 +14,6 @@ terraform {
     github = {
       source  = "integrations/github"
       version = "~> 6.0"
-    }
-  }
-  cloud {
-    organization = "Voqs"
-    workspaces {
-      name = "Platform-Management"
     }
   }
 }
