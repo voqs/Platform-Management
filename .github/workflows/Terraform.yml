@@ -20,13 +20,13 @@ on:
 env:
   TERRAFORM_VERSION: "1.17.3"
   TF_TOKEN_app_terraform_io: ${{ secrets.TFE_ORGANISATION_TOKEN }}
-
+  RUNNER_TAG: "ubuntu-26.04"
 
 jobs:
   plan:
     name: Terraform Plan
     if: github.event_name != 'workflow_dispatch' || inputs.action == 'plan' || inputs.action != 'apply'
-    runs-on: ubuntu
+    runs-on: ${{ env.RUNNER_TAG }}
     environment: Production
     steps:
       - name: Checkout Code
