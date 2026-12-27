@@ -1,5 +1,5 @@
 locals {
   repo_list = [
-    Test_Repo
+    "Test_Repo"
   ]
 }
