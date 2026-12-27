@@ -1,0 +1,47 @@
+name: Platform Build
+run-name: Terraform ${{ inputs.action || (github.event_name == 'pull_request' && 'Plan' || 'Build') }}
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'Terraform action'
+        required: true
+        type: choice
+        options:
+          - plan
+          - apply
+          - destroy
+        default: 'plan'
+
+env:
+  TERRAFORM_VERSION: "1.17.3"
+  TF_TOKEN_app_terraform_io: ${{ secrets.TFE_ORGANISATION_TOKEN }}
+
+
+jobs:
+  plan:
+    name: Terraform Plan
+    if: github.event_name != 'workflow_dispatch' || inputs.action == 'plan' || inputs.action != 'apply'
+    runs-on: ubuntu
+    environment: Production
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TERRAFORM_VERSION }}
+
+      - name: Terraform Init
+        run: terraform init
+
+      - name: Terraform Validate
+        run: terraform validate
+
+      - name: Terraform Plan
+        run: terraform plan -var-file=${{ env.TFVARS_PATH }}
