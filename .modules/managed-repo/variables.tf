@@ -20,4 +20,10 @@ variable "repo_visibility" {
 
 variable "tfe_organization" {
   description = "Terraform Cloud organisation"
+  type = string
+}
+
+variable "tfe_cloud_backend_token" {
+  description = "API key for the Terraform Cloud Backend"
+  type = string
 }
