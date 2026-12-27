@@ -19,9 +19,8 @@ terraform {
 
 provider "tfe" {
   organization = "Voqs"
-  token    = var.tfe_token
 }
 
-provider "github" {
-  owner = var.owner
-}
+#provider "github" {
+#  owner = var.owner
+#}

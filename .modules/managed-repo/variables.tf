@@ -1,13 +1,23 @@
 variable "repo_name" {
+  type = string
   description = "Name for the GitHub repository"
 }
 
 variable "repo_description" {
+  type = string
   description = "Description for the GitHub repository"
-  default = "[Managed By Terraform](https://github.com/voqs/Platform-Management)"
+  default = ""
 }
 
 variable "repo_visibility" {
+  type = string
   description = "If the repository is public/private"
-  default = "Public"
+  validation {
+    condition     = contains(["public", "private"], var.repo_visibility)
+    error_message = "Must be either public or private"
+  }
+}
+
+variable "tfe_organization" {
+  description = "Terraform Cloud organisation"
 }
