@@ -22,7 +22,7 @@ resource "tfe_team_token" "team_token" {
   description = "Token for team Team-${var.repo_name} in workspace ${var.repo_name}"
   expired_at  = time_rotating.team_token.rotation_rfc3339
   lifecycle {
-    replace_triggered_by = [time_rotating.team_token.id]
+    replace_triggered_by = [time_rotating.team_token_rotation.id]
   }
 }
 
