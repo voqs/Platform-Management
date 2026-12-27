@@ -20,6 +20,7 @@ terraform {
 
 provider "tfe" {
   organization = "Voqs"
+  token = var.TFE_TOKEN
 }
 
 #provider "github" {
