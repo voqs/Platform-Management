@@ -21,7 +21,7 @@ env:
   TERRAFORM_VERSION: "1.17.3"
   TF_TOKEN_app_terraform_io: ${{ secrets.TFE_TOKEN }}
   TF_VAR_tfe_token:  ${{ secrets.TFE_TOKEN }}
-
+  TF_VAR_repo_token: ${{ secrets.REPO_TOKEN }}
 
 jobs:
   plan:

@@ -3,6 +3,6 @@ variable "tfe_token" {
   description = "Terraform Cloud token for authentication"
 }
 
-#variable "owner" {
-#  description = "Name of the default owner of all repos"
-#}
+variable "repo_token" {
+  description = "PAT Token for creating repos"
+}
