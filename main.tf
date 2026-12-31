@@ -24,6 +24,6 @@ provider "tfe" {
 }
 
 provider "github" {
-  owner = "integrations"
+  #owner = "integrations"
   token = var.repo_token
 }
