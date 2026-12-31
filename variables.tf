@@ -4,5 +4,6 @@ variable "tfe_token" {
 }
 
 variable "repo_token" {
+  type = string
   description = "PAT Token for creating repos"
 }
