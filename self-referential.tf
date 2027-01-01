@@ -1,6 +1,6 @@
 // Manage the Platform-Management TFE workspace and GitHub repo itself also to ensure uniformity
 data "tfe_workspace" "platform-management" {
-  name         = "voqs/Platform-Management"
+  name         = "Platform-Management"
   organization = "Voqs"
 }
 
@@ -10,7 +10,7 @@ resource "tfe_workspace_settings" "platform-management-settings" {
   execution_mode = "local"
   tags = {
     Location = "GitHub"
-    Repository = Platform-Management
+    Repository = "Platform-Management"
     Terraform_Managed = "False"
   }
 }
