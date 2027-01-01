@@ -7,6 +7,8 @@ resource "github_repository" "repo" {
   name        = var.repo_name
   description = var.repo_description
   visibility  = var.repo_visibility
+  // Initial commit to create the main branch
+  auto_init = true
 }
 resource "github_repository_vulnerability_alerts" "repo_alerts" {
   repository = github_repository.repo.name
@@ -20,12 +22,11 @@ resource "github_branch" "development" {
   branch        = "dev"
   source_branch = "main"
   // The Initial commit creates the main branch
-  depends_on = [ github_repository_file.repo_readme_file ]
+  depends_on = [ github_branch_default.main ]
 }
 resource "github_branch_default" "main" {
   repository = github_repository.repo.name
   branch     = "main"
-  depends_on = [ github_repository_file.repo_readme_file ]
 }
 
 
@@ -125,7 +126,7 @@ resource "github_actions_environment_secret" "terraform_backend_secret" {
 resource "github_repository_file" "repo_readme_file" {
   repository          = github_repository.repo.name
   branch              = "main"
-  file                = "README"
+  file                = "README.md"
   content             = <<-EOT
       # ${var.repo_name}
 
@@ -147,7 +148,6 @@ resource "github_repository_file" "repo_gitignore_file" {
     EOT
   commit_message      = "Initial commit by Terraform"
   overwrite_on_create = true
-  depends_on = [ github_repository_file.repo_readme_file ]
 }
 resource "github_repository_file" "code_owners" {
   repository          = github_repository.repo.name
@@ -158,5 +158,4 @@ resource "github_repository_file" "code_owners" {
   EOT
   commit_message      = "Initial commit by Terraform"
   overwrite_on_create = true
-  depends_on = [ github_repository_file.repo_readme_file ]
 }
