@@ -15,14 +15,17 @@ resource "github_repository_vulnerability_alerts" "repo_alerts" {
 
 
 // Branches
-resource "github_branch_default" "main" {
-  repository = github_repository.repo.name
-  branch     = "main"
-}
 resource "github_branch" "development" {
   repository    = github_repository.repo.name
   branch        = "dev"
   source_branch = "main"
+  // The Initial commit creates the main branch
+  depends_on = [ github_repository_file.repo_readme_file ]
+}
+resource "github_branch_default" "main" {
+  repository = github_repository.repo.name
+  branch     = "main"
+  depends_on = [ github_repository_file.repo_readme_file ]
 }
 
 
@@ -144,6 +147,7 @@ resource "github_repository_file" "repo_gitignore_file" {
     EOT
   commit_message      = "Initial commit by Terraform"
   overwrite_on_create = true
+  depends_on = [ github_repository_file.repo_readme_file ]
 }
 resource "github_repository_file" "code_owners" {
   repository          = github_repository.repo.name
@@ -154,4 +158,5 @@ resource "github_repository_file" "code_owners" {
   EOT
   commit_message      = "Initial commit by Terraform"
   overwrite_on_create = true
+  depends_on = [ github_repository_file.repo_readme_file ]
 }
