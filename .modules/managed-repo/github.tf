@@ -46,7 +46,7 @@ resource "github_repository_environment" "production" {
 
 
 // Rules
-resource "github_repository_ruleset" "main_rulset" {
+resource "github_repository_ruleset" "main_ruleset" {
   name        = "Main-Protection"
   repository  = github_repository.repo.name
   target      = "branch"

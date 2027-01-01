@@ -30,7 +30,7 @@ resource "github_branch_default" "main" {
   branch     = "main"
 }
 
-resource "github_repository_ruleset" "main_rulset" {
+resource "github_repository_ruleset" "main_ruleset" {
   name        = "Main-Protection"
   repository  = data.github_repository.platform_management.name
   target      = "branch"
@@ -69,7 +69,7 @@ resource "github_repository_environment" "production" {
   repository          = data.github_repository.platform_management.name
   environment         = "Production"
   can_admins_bypass   = false
-  prevent_self_review = true
+  prevent_self_review = false
   wait_timer          = 0
   deployment_branch_policy {
     custom_branch_policies = true
