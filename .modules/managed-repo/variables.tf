@@ -1,3 +1,16 @@
+// Terraform Cloud
+variable "tfe_organization" {
+  description = "Terraform Cloud organisation"
+  type = string
+}
+
+variable "tfe_cloud_backend_token" {
+  description = "API key for the Terraform Cloud Backend"
+  type = string
+}
+
+
+// GitHub
 variable "repo_name" {
   type = string
   description = "Name for the GitHub repository"
@@ -18,12 +31,7 @@ variable "repo_visibility" {
   }
 }
 
-variable "tfe_organization" {
-  description = "Terraform Cloud organisation"
+variable "code_owner" {
   type = string
-}
-
-variable "tfe_cloud_backend_token" {
-  description = "API key for the Terraform Cloud Backend"
-  type = string
+  description = "Name of the GitHub user that will own the code"
 }

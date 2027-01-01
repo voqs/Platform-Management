@@ -7,7 +7,8 @@ GitHub repositories built and managed via Terraform
 
 ```mermaid
 flowchart LR
-    A[Platform-Management] -->|Manages its own backend| B[Terraform Cloud<br/>own workspace]
+    A[Platform-Management] -->|Manages its own<br/>rules, environments,<br/>permissions, etc.| A
+    A -->|Manages its own backend| B[Terraform Cloud<br/>own workspace]
     A -->|Creates workspace + token<br/>for the managed repo| C[Terraform Cloud<br/>managed workspace]
     A -->|Creates repo + injects secret<br/>+ applies settings| D[Managed Repo]
     D -->|Uses the workspace<br/>created for it| C
