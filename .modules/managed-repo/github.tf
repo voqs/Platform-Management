@@ -46,6 +46,7 @@ resource "github_repository_environment" "production" {
       data.github_user.current.id
     ]
   }
+  depends_on = [ github_repository.repo ]
 }
 
 
@@ -119,6 +120,7 @@ resource "github_actions_environment_secret" "terraform_backend_secret" {
   environment     = github_repository_environment.production.environment
   secret_name     = "TFE_TOKEN"
   value           = var.tfe_cloud_backend_token
+  depends_on = [ github_repository_environment.production ]
 }
 
 
